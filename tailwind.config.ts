@@ -8,17 +8,33 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      colors: {
+        bg: "#0a0c10",
+        panel: "#10131a",
+        panel2: "#151a23",
+        line: "#222836",
+        ink: "#e7eaf0",
+        mute: "#8a93a6",
+        accent: "#6ee7b7",
+        amber: "#fbbf24",
+        sky: "#7dd3fc",
+        violet: "#c4b5fd",
+        danger: "#fb7185",
       },
-      backgroundColor: { primary: "#1E1E1E", secondary: "#C778DD" },
-      textColor: { primary: "#C778DD", secondary: "#ABB2BF" },
-      borderColor: { primary: "#C778DD", secondary: "#ABB2BF" },
-    },
-    fontFamily: {
-      sans: ["Ubuntu, sans-serif"],
+      fontFamily: {
+        sans: ["Inter", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
+      keyframes: {
+        blink: { "0%, 49%": { opacity: "1" }, "50%, 100%": { opacity: "0" } },
+        dash: { to: { strokeDashoffset: "-24" } },
+        rise: { from: { opacity: "0", transform: "translateY(10px)" }, to: { opacity: "1", transform: "none" } },
+      },
+      animation: {
+        blink: "blink 1s steps(1) infinite",
+        dash: "dash 0.9s linear infinite",
+        rise: "rise 0.5s ease-out both",
+      },
     },
   },
   plugins: [],

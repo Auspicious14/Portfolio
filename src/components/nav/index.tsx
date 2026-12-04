@@ -1,101 +1,60 @@
-import Link from "next/link";
-import { useState, useEffect } from "react";
-import { Menu, X, Rocket } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { PROFILE } from "../../data/portfolio";
 
-export const NavBar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const LINKS = [
+  { name: "Systems", href: "#systems" },
+  { name: "Playground", href: "#playground" },
+  { name: "Stack", href: "#stack" },
+  { name: "Activity", href: "#activity" },
+  { name: "Contact", href: "#contact" },
+];
+
+export const NavBar = () => {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = [
-    { name: "Projects", href: "#projects" },
-    { name: "About", href: "#about" },
-    { name: "Process", href: "#process" },
-    { name: "Contact", href: "#contact" },
-  ];
-
   return (
-    <nav 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4 ${
-        scrolled ? "bg-[#0F1115]/80 backdrop-blur-md border-b border-white/5 py-3" : "bg-transparent"
-      }`}
-    >
-      <div className="container mx-auto max-w-6xl flex justify-between items-center">
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-[0_0_15px_rgba(199,120,221,0.3)] group-hover:scale-110 transition-transform">
-            <Rocket size={20} className="fill-current" />
-          </div>
-          <span className="text-xl font-bold tracking-tight">Auspicious</span>
-        </Link>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${scrolled || open ? "border-b border-line bg-bg/85 backdrop-blur-md" : ""}`}>
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5" aria-label="Primary">
+        <a href="#top" className="font-mono text-sm font-bold">
+          <span className="text-accent">~/</span>
+          {PROFILE.handle.toLowerCase()}
+          <span className="ml-0.5 inline-block h-4 w-[7px] translate-y-[3px] bg-accent animate-blink" />
+        </a>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
-              href={link.href}
-              className="text-sm font-medium text-gray-400 hover:text-white transition-colors"
-            >
-              {link.name}
-            </Link>
+        <div className="hidden items-center gap-7 md:flex">
+          {LINKS.map((l) => (
+            <a key={l.href} href={l.href} className="font-mono text-xs text-mute transition-colors hover:text-accent">
+              {l.name}
+            </a>
           ))}
-          <Link 
-            href="#contact" 
-            className="px-5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm font-bold hover:bg-white/10 transition-colors"
-          >
-            Start a Project
-          </Link>
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn !py-1.5 !text-xs">
+            GitHub
+          </a>
         </div>
 
-        {/* Mobile Toggle */}
-        <button 
-          className="md:hidden p-2 text-gray-400 hover:text-white"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X /> : <Menu />}
+        <button className="p-2 text-mute md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 bg-[#0F1115] border-b border-white/5 p-6 md:hidden shadow-2xl"
-          >
-            <div className="flex flex-col gap-6">
-              {navLinks.map((link) => (
-                <Link 
-                  key={link.name} 
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-lg font-medium text-gray-400 hover:text-white transition-colors"
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <Link 
-                href="#contact" 
-                onClick={() => setIsOpen(false)}
-                className="w-full py-4 bg-primary text-white rounded-xl text-center font-bold"
-              >
-                Start a Project
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+      {open && (
+        <div className="border-t border-line px-6 pb-5 md:hidden">
+          {LINKS.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block py-3 font-mono text-sm text-mute hover:text-accent">
+              {l.name}
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
   );
 };
-
